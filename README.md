@@ -36,8 +36,7 @@ La description officielle du dataset est disponible dans [`docs/NSL-KDD.html`](d
 ├── notebooks/
 │   ├── 01_paper1_decision_tree_knn.ipynb                    # Article 1 : Decision Tree & KNN (multi-classes)
 │   ├── 02_paper2_gaussian_mixture_anomaly_detection.ipynb   # Article 2 : détection d'anomalies (GMM)
-│   ├── 03_projet_classification_multiclasse.ipynb           # Projet complet : 8 datasets + 8 modèles
-│   └── brouillons/           # Notebooks d'exploration (EDA, outliers, PCA, normalisation)
+│   └── brouillons/           # Versions de travail (EDA, outliers, PCA, ancien projet v1)
 ├── requirements.txt
 └── README.md
 ```
@@ -48,7 +47,8 @@ La description officielle du dataset est disponible dans [`docs/NSL-KDD.html`](d
 - Exploration : distributions, protocoles/services, répartition des attaques, matrice de corrélation.
 - Préparation : suppression des doublons et des variables très corrélées (|r| > 0,75), encodage One-Hot (`protocol_type`, `service`, `flag`), standardisation.
 - Sélection de variables : ANOVA (`SelectKBest`, 30 variables).
-- Modèles : **KNN**, **Decision Tree**, **Gaussian Naive Bayes**.
+- Modèles : **KNN** (avec choix de k), **Decision Tree**, **Gaussian Naive Bayes**, **SVM** (linéaire, polynomial, sigmoïde, RBF), **régression logistique** et **Random Forest**.
+- Évaluation comparative : tableau accuracy / précision / rappel / F1, matrices de confusion et courbes ROC.
 
 | Modèle | Accuracy (KDDTest+) |
 |---|---|
@@ -62,22 +62,8 @@ La description officielle du dataset est disponible dans [`docs/NSL-KDD.html`](d
 - Métriques : F1-score, sensibilité et **CAP**.
 - Meilleurs résultats : SVM / MLP / KM-C sur les données brutes ou normalisées (F1 ≈ 0,77–0,79).
 
-### 03 — Projet complet (deux parties)
-- **Partie 1** : reproduction de l'approche « Gaussian Mixture Probability » (8 datasets, KM-D, One-Class SVM).
-- **Partie 2** : classification multi-classes avec KNN, Decision Tree, SVM (linéaire, polynomial, sigmoïde, RBF), régression logistique et Random Forest, avec recherche d'hyperparamètres (GridSearchCV), matrices de confusion, précision/rappel/F1 et **courbes ROC**.
-
-| Modèle | Accuracy | F1 pondéré |
-|---|---|---|
-| **KNN** | **78,8 %** | **0,76** |
-| Régression logistique | 75,2 % | 0,72 |
-| SVM RBF | 74,4 % | 0,69 |
-| SVM polynomial | 74,0 % | 0,70 |
-| SVM linéaire | 72,4 % | 0,67 |
-| SVM sigmoïde | 70,1 % | 0,65 |
-| Decision Tree | 68,2 % | 0,64 |
-| Random Forest | 59,0 % | 0,53 |
-
-> Les résultats peuvent légèrement varier d'une exécution à l'autre (modèles avec une part d'aléatoire).
+### Versions de travail (`notebooks/brouillons/`)
+Notebooks d'exploration et première version du projet (`projet_classification_multiclasse_v1`), dont la partie modélisation a été intégrée au notebook 01.
 
 ## Installation et exécution
 
@@ -94,6 +80,6 @@ Les notebooks lisent les données dans `../data/`, il faut donc les lancer depui
 
 ## Corrections apportées lors de la mise en ligne
 
-- **Bugs corrigés** : variable mal orthographiée (`voting_d_raw_probs_predicitons`), fonction `has_outliers_iqr` manquante, nom de fichier `KDDTrain+.TXT` (casse incompatible avec Linux/macOS), première ligne de données perdue (lecture des `.txt` sans `header=None`), cellule ROC réécrite (erreur de dimensions `112720 vs 22544`), conclusions corrigées dans le notebook 03 (KNN est le meilleur modèle, pas Random Forest).
+- **Bugs corrigés** : variable mal orthographiée (`voting_d_raw_probs_predicitons`), fonction `has_outliers_iqr` manquante, nom de fichier `KDDTrain+.TXT` (casse incompatible avec Linux/macOS), première ligne de données perdue (lecture des `.txt` sans `header=None`), cellule ROC réécrite (erreur de dimensions `112720 vs 22544`), conclusions corrigées dans l'ancien projet v1 (KNN est le meilleur modèle, pas Random Forest).
 - **Compatibilité avec les versions récentes** de NumPy, pandas et scikit-learn : `np.object`/`np.bool`/`np.int` → types Python, `applymap` → `map`, `OneHotEncoder(sparse=…)` → `sparse_output`, `corr(numeric_only=True)`, `drop(columns=…, axis=1)`, remplacement des `inplace=True` sur colonnes.
 - **Organisation** : arborescence `data/`, `notebooks/`, `docs/` ; noms de notebooks explicites ; suppression des fichiers temporaires (`.ipynb_checkpoints`, fichiers vides) et des cellules `pip install`.
