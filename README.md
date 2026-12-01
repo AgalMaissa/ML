@@ -50,11 +50,21 @@ La description officielle du dataset est disponible dans [`docs/NSL-KDD.html`](d
 - Modèles : **KNN** (avec choix de k), **Decision Tree**, **Gaussian Naive Bayes**, **SVM** (linéaire, polynomial, sigmoïde, RBF), **régression logistique** et **Random Forest**.
 - Évaluation comparative : tableau accuracy / précision / rappel / F1, matrices de confusion et courbes ROC.
 
-| Modèle | Accuracy (KDDTest+) |
-|---|---|
-| KNN (k = 10) | 74,6 % |
-| Decision Tree | ≈ 75 % |
-| Gaussian Naive Bayes | 72,8 % |
+Résultats sur KDDTest+ (22 544 connexions), triés par F1-score pondéré :
+
+| Modèle | Accuracy | Précision | Rappel | F1-score |
+|---|---|---|---|---|
+| Gaussian Naive Bayes | 72,8 % | 0,797 | 0,728 | **0,757** |
+| Decision Tree | **76,7 %** | 0,810 | 0,767 | 0,753 |
+| SVM RBF | 76,7 % | 0,811 | 0,767 | 0,731 |
+| SVM polynomial | 75,7 % | 0,795 | 0,757 | 0,722 |
+| SVM linéaire | 74,3 % | 0,787 | 0,743 | 0,710 |
+| Random Forest | 73,9 % | 0,808 | 0,739 | 0,706 |
+| Régression logistique | 74,1 % | 0,794 | 0,741 | 0,705 |
+| KNN (k = 10) | 74,6 % | 0,796 | 0,746 | 0,704 |
+| SVM sigmoïde | 70,8 % | 0,697 | 0,708 | 0,671 |
+
+Les modèles sont proches (F1 entre 0,70 et 0,76). Naive Bayes obtient le meilleur F1 car il détecte mieux les classes rares (R2L, U2R), tandis que Decision Tree et SVM RBF ont la meilleure accuracy. R2L et U2R restent difficiles pour tous les modèles : elles sont très peu présentes dans le train.
 
 ### 02 — Détection d'anomalies par probabilités de mélange gaussien
 - Transformation de chaque variable en probabilité via un modèle gaussien, puis création de **8 variantes du dataset** : brut, normalisé, PCA, probabilités, et leurs combinaisons.
